@@ -1,6 +1,6 @@
-
-let getHumanChoice=()=>prompt('Rock, Paper, or Scissors?');
 let standardise=string=>`${string[0].toUpperCase()}${string.slice(1)}`;
+let getHumanChoice=()=>prompt('Rock, Paper, or Scissors?');
+
 
 function getComputerChoice(){
     const rock = Math.random();
@@ -18,8 +18,8 @@ function playGame(){
     function playRound(humanChoice, computerChoice){
         console.log(`You: ${humanChoice}`);
         console.log(`Computer: ${computerChoice}`);
-        let win = `You win! ${standardise(humanChoice)} beats ${standardise(computerChoice)}.`;
-        let lose = `You lose! ${standardise(computerChoice)} beats ${standardise(humanChoice)}.`;  
+        const win = `You win! ${standardise(humanChoice)} beats ${standardise(computerChoice)}.`;
+        const lose = `You lose! ${standardise(computerChoice)} beats ${standardise(humanChoice)}.`;  
         if (humanChoice!=computerChoice){
             let result= (humanChoice=='rock'&&computerChoice=='paper'||humanChoice=='paper'&&computerChoice=='scissors'||humanChoice=='scissors'&&computerChoice=='rock') ? lose: win;
             let score = (result==win) ? humanScore++:computerScore++;
