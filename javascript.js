@@ -7,7 +7,8 @@ function getComputerChoice(){
     const paper = Math.random();
     const scissors = Math.random();
     let max = Math.max(rock,paper,scissors);
-    let choice= (max==rock) ? 'rock': max==paper ? 'paper': 'scissors';
+    let choice= (max==rock) ? 'rock': 
+                max==paper ? 'paper': 'scissors';
     return choice;
     
 }
@@ -21,7 +22,9 @@ function playGame(){
         const win = `You win! ${standardise(humanChoice)} beats ${standardise(computerChoice)}.`;
         const lose = `You lose! ${standardise(computerChoice)} beats ${standardise(humanChoice)}.`;  
         if (humanChoice!=computerChoice){
-            let result= (humanChoice=='rock'&&computerChoice=='paper'||humanChoice=='paper'&&computerChoice=='scissors'||humanChoice=='scissors'&&computerChoice=='rock') ? lose: win;
+            let result= (humanChoice=='rock'&&computerChoice=='paper'||
+                        humanChoice=='paper'&&computerChoice=='scissors'||
+                        humanChoice=='scissors'&&computerChoice=='rock') ? lose: win;
             let score = (result==win) ? humanScore++:computerScore++;
             return result;
         }else{
@@ -34,7 +37,8 @@ function playGame(){
     };      
     let score = `Scoreboard\nYou: ${humanScore}\nComputer: ${computerScore}`  
     console.log(score)
-    let winner = humanScore>computerScore ? 'You win!': humanScore<computerScore ? 'You lose!':"It's a draw!";
+    let winner = humanScore>computerScore ? 'You win!': 
+                humanScore<computerScore ? 'You lose!':"It's a draw!";
     return winner;
 }
 
